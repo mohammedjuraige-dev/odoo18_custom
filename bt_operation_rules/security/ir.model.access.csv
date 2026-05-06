@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_operation_rules_admin,operation.rules.admin,model_operation_rules,base.group_system,1,1,1,1
+access_operation_rules_viewer,operation.rules.viewer,model_operation_rules,group_operation_rules_viewer,1,0,0,0
+access_operation_rules_user,operation.rules.user,model_operation_rules,group_operation_rules_user,1,1,1,0
+access_operation_rules_manager,operation.rules.manager,model_operation_rules,group_operation_rules_manager,1,1,1,1
+

@@ -1,0 +1,13 @@
+<odoo>
+    <!--    create group category-->
+    <record model="ir.module.category" id="module_category_hr">
+        <field name="name">hr</field>
+    </record>
+
+    <!--    create group-->
+    <record model="res.groups" id="group_hr">
+        <field name="name">Hr group</field>
+        <field name="category_id" ref="module_category_hr"/>
+    </record>
+
+</odoo>

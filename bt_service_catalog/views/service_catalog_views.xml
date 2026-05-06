@@ -1,0 +1,63 @@
+<odoo>
+    
+    <!--        list-->
+    <record id="view_service_catalog_list" model="ir.ui.view">
+        <field name="name">service.catalog.list</field>
+        <field name="model">service.catalog</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="active"/>
+
+            </list>
+        </field>
+    </record>
+    
+    <!--        Form-->
+    <record id="view_service_catalog_form" model="ir.ui.view">
+        <field name="name">service.catalog.form</field>
+        <field name="model">service.catalog</field>
+        <field name="arch" type="xml">
+            <form string="Catalog">
+
+                <sheet>
+                    <notebook>
+                        <page string="General">
+                            <group>
+                                <group>
+                            <field name="name"/>
+                            <field name="category_id"/>
+                                    <button name="action_my_wizard" string="Create new category"
+                    type="object" class="oe_highlight"/>
+                                </group>
+                                <group>
+                            <field name="description"/>
+                            <field name="active" readonly="1"/>
+                                    </group>
+
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--        Action-->
+    <record id="action_service_catalog" model="ir.actions.act_window">
+        <field name="name">Catalog</field>
+        <field name="res_model">service.catalog</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--    Menu-->
+    <menuitem id="services" name="Services"/>
+
+    <menuitem id="services_menu" name="Services" parent="services"/>
+
+    <menuitem id="catalog" name="Catalog" parent="services_menu"
+              action="action_service_catalog"/>
+
+</odoo>

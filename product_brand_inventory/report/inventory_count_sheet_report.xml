@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_inventory_standard_a4" model="report.paperformat">
+        <field name="name">True A4 Inventory</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="stock.action_report_inventory" model="ir.actions.report">
+        <field name="paperformat_id" ref="paperformat_inventory_standard_a4"/>
+    </record>
+
+    <template id="inventory_count_sheet_fix" inherit_id="stock.report_inventory">
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">web.basic_layout</attribute>
+        </xpath>
+
+        <xpath expr="//div[@class='page']" position="before">
+            <div class="custom-branding" style="padding: 20px 0; border-bottom: 2px solid #000; margin-bottom: 15px; font-family: 'Helvetica', sans-serif;">
+                <div class="row">
+                    <div class="col-12">
+                        <img t-if="res_company.logo"
+                             t-att-src="image_data_uri(res_company.logo)"
+                             style="max-height: 90px; display: block;"
+                             alt="Logo"/>
+                        <div style="margin-top: 15px;">
+                            <h4 t-field="res_company.name" style="font-weight: bold; font-size: 20px; margin: 0;"/>
+                            <div style="font-size: 15px; line-height: 1.4; color: #333; margin-top: 5px;">
+                                <span t-if="res_company.street" t-field="res_company.street"/><br/>
+                                <t t-if="res_company.street2"><span t-field="res_company.street2"/><br/></t>
+                                <span t-field="res_company.city"/>
+                                <t t-if="res_company.state_id"> <span t-field="res_company.state_id.code"/></t>
+                                <span t-field="res_company.zip"/><br/>
+                                <span t-field="res_company.country_id.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@class='page']" position="after">
+            <div class="footer" style="border-top: 1px solid #000; font-size: 12px; padding-top: 10px; color: #444;">
+                <div class="row">
+                    <div class="col-6">
+                        <span t-if="res_company.phone">Tel: <span t-field="res_company.phone"/></span> |
+                        <span t-if="res_company.website"><span t-field="res_company.website"/></span>
+                    </div>
+                    <div class="col-6 text-end">
+                        Page <span class="page"/> of <span class="topage"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@class='page']" position="inside">
+            <style>
+                .page { font-size: 16px !important; font-family: 'Helvetica', sans-serif !important; }
+                table.table { width: 100% !important; border-collapse: collapse !important; margin-top: 5px !important; }
+                table thead tr th { border-bottom: 2px solid black !important; padding: 8px 5px !important; font-weight: bold; font-size: 17px; }
+
+                /* STRICT 2px GAP (1px top + 1px bottom) */
+                table.table td {
+                    padding-top: 1px !important;
+                    padding-bottom: 1px !important;
+                    padding-left: 5px !important;
+                    padding-right: 5px !important;
+                    border-bottom: none !important;
+                    vertical-align: middle !important;
+                }
+
+                /* BOLD LOCATIONS */
+                tr[groups="stock.group_stock_multi_locations"] td {
+                    background-color: #f8f9fa !important;
+                    font-weight: 900 !important;
+                    padding: 8px !important;
+                    border-top: 1px solid #000 !important;
+                    border-bottom: 1px solid #ddd !important;
+                    font-size: 18px !important;
+                }
+            </style>
+        </xpath>
+
+        <xpath expr="//th[@groups='stock.group_production_lot']" position="replace"/>
+        <xpath expr="//tr[@t-foreach]/td[@groups='stock.group_production_lot']" position="replace"/>
+        <xpath expr="//th[@groups='stock.group_tracking_lot']" position="replace"/>
+        <xpath expr="//tr[@t-foreach]/td[@groups='stock.group_tracking_lot']" position="replace"/>
+
+        <xpath expr="//th[normalize-space()='Counted Quantity']" position="replace">
+            <th class="text-end">UoM</th>
+        </xpath>
+
+        <xpath expr="//tr[@t-foreach]/td[last()]" position="replace">
+            <td class="text-end">
+                <span t-field="line.product_uom_id.name"/>
+            </td>
+        </xpath>
+
+        <xpath expr="//tr[@t-foreach]/td[span[@t-field='line.product_id']]" position="attributes">
+            <attribute name="style">font-size: 17px !important; font-weight: normal !important; white-space: nowrap !important;</attribute>
+        </xpath>
+
+        <xpath expr="//tr[@groups='stock.group_stock_multi_locations']" position="replace">
+            <tr groups="stock.group_stock_multi_locations">
+                <td colspan="5">
+                    <strong style="font-weight: 900 !important; font-size: 18px;">
+                        <span t-out="location.display_name"/>
+                    </strong>
+                </td>
+            </tr>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,11 @@
+<odoo>
+
+<!--    Menu-->
+    <menuitem id="room_management_root" name="Rooms"/>
+
+<!--    submenu-->
+    <menuitem id="room_management" name="Room Management" parent="room_management_root"/>
+
+
+
+</odoo>

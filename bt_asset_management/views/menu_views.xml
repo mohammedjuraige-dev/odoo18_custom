@@ -1,0 +1,5 @@
+<odoo>
+<!--    Menu-->
+    <menuitem id="asset_management_root" name="Assets"/>
+    <menuitem id="asset_management" name="Assets Menu" parent="asset_management_root"/>
+</odoo>

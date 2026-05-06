@@ -1,0 +1,53 @@
+<odoo>
+    <!--    List-->
+    <record id="view_category_master_data_list" model="ir.ui.view">
+        <field name="name">category.master.data.list</field>
+        <field name="model">category.master.data</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+
+            </list>
+        </field>
+    </record>
+
+    <!--    Form-->
+    <record id="view_category_master_data_form" model="ir.ui.view">
+        <field name="name">category.master.data.form</field>
+        <field name="model">category.master.data</field>
+        <field name="arch" type="xml">
+            <form string="Category Master Data">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="asset_ids">
+                            <list create="0">
+                                <field name="name"/>
+                                <field name="category_id"/>
+                                <field name="serial_number"/>
+                                <field name="employee_id"/>
+                                <field name="asset_status"/>
+                                <field name="description"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!--    Action-->
+    <record id="action_category_master_data" model="ir.actions.act_window">
+        <field name="name">Category Master Data</field>
+        <field name="res_model">category.master.data</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+
+    <!--    Menu-->
+    <menuitem id="category_master_data" name="Category master data" parent="asset_management"
+              action="action_category_master_data"/>
+
+
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_service_catalog">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="doc.company_id or user.company_id"/>
+                <t t-call="web.external_layout">
+
+                        <div style="border-top: 2px solid black; margin-bottom: 100px; padding-bottom:100px;"/>
+
+                    <div class="page" style="border: 1px solid black; padding: 20px; min-height: 200px;">
+
+                        <div class="oe_structure"/>
+
+                        <h2 class="mb-4" style="text-align: center; font-weight: bold;">
+                            <span t-field="doc.name"/>
+                        </h2>
+
+                        <table style="width: 100%; border-collapse: collapse; border: 1.5px solid black; margin-bottom: 20px;">
+                            <tbody>
+                                <tr style="border: 1px solid black;">
+                                    <td style="width: 30%; background-color: #f2f2f2; font-weight: bold; border: 1px solid black; padding: 10px;">
+                                        Category
+                                    </td>
+                                    <td style="border: 1px solid black; padding: 10px;">
+                                        <span t-field="doc.category_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr style="border: 1px solid black;">
+                                    <td style="background-color: #f2f2f2; font-weight: bold; border: 1px solid black; padding: 10px;">
+                                        Status
+                                    </td>
+                                    <td style="border: 1px solid black; padding: 10px;">
+                                        <span t-if="doc.active">Active</span>
+                                        <span t-else="" style="color: red;">Inactive</span>
+                                    </td>
+                                </tr>
+                                <t t-if="doc.description">
+                                    <tr style="border: 1px solid black;">
+                                        <td style="background-color: #f2f2f2; font-weight: bold; border: 1px solid black; padding: 10px; vertical-align: top;">
+                                            Description
+                                        </td>
+                                        <td style="white-space: pre-wrap; border: 1px solid black; padding: 10px;">
+                                            <span t-field="doc.description"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

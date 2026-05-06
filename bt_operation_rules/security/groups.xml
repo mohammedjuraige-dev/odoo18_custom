@@ -1,0 +1,26 @@
+<odoo>
+    <!--        Category-->
+    <record id="module_operation_rules" model="ir.module.category">
+        <field name="name">Operation Rules</field>
+    </record>
+    <!--        Viewer-->
+    <record id="group_operation_rules_viewer" model="res.groups">
+        <field name="name">viewer</field>
+        <field name="category_id" ref="module_operation_rules"/>
+        <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>
+    </record>
+    <!--        User-->
+    <record id="group_operation_rules_user" model="res.groups">
+        <field name="name">user</field>
+        <field name="category_id" ref="module_operation_rules"/>
+        <field name="implied_ids" eval="[(4,ref('group_operation_rules_viewer'))]"/>
+    </record>
+    <!--        Manager-->
+    <record id="group_operation_rules_manager" model="res.groups">
+        <field name="name">manager</field>
+        <field name="category_id" ref="module_operation_rules"/>
+        <field name="implied_ids" eval="[(4,ref('group_operation_rules_user'))]"/>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_service_category">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="company" t-value="user.company_id"/>
+                <t t-call="web.external_layout">
+
+                        <div style="border-top: 2px solid black; padding-bottom:100px;"/>
+
+
+                    <div class="page" style="border: 1px solid black; padding: 20px; min-height: 300px;">
+
+                        <div class="oe_structure"/>
+                        <h2 class="mb-4" style="font-weight: bold;">
+                            Category: <span t-field="doc.name"/>
+                        </h2>
+
+                        <div class="mt-4">
+                            <h4 style="font-weight: bold;">Services in this Category</h4>
+                            <table style="width: 100%; border-collapse: collapse; border: 1.5px solid black;">
+                                <thead>
+                                    <tr style="background-color: #f2f2f2; border: 1px solid black;">
+                                        <th style="border: 1px solid black; padding: 10px;">Service Name</th>
+                                        <th style="border: 1px solid black; padding: 10px;">Description</th>
+                                        <th style="border: 1px solid black; padding: 10px; width: 15%;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc.service_ids" t-as="service" style="border: 1px solid black;">
+                                        <td style="border: 1px solid black; padding: 10px; font-weight: bold;">
+                                            <span t-field="service.name"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 10px;">
+                                            <span t-field="service.description"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 10px; text-align: center;">
+                                            <span t-if="service.active">Active</span>
+                                            <span t-else="" style="color: red;">Inactive</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div t-if="not doc.service_ids" class="alert alert-info mt-2" style="border: 1px solid #000;">
+                                No services found in this category.
+                            </div>
+                        </div>
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

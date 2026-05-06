@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_asset_management_admin,asset.management.admin,model_asset_management,base.group_system,1,1,1,1
+access_category_master_data_admin,category.master.data.admin,model_category_master_data,base.group_system,1,1,1,1
+
+

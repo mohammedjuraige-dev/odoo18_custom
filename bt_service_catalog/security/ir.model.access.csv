@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_service_catalog_admin,service.catalog.admin,model_service_catalog,base.group_system,1,1,1,1
+access_service_category_admin,service.category.admin,model_service_category,base.group_system,1,1,1,1
+access_wizard_admin,wizard.admin,model_wizard,base.group_system,1,1,1,1

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Service Catalog Report Action -->
+        <record id="action_report_service_catalog" model="ir.actions.report">
+            <field name="name">Service Catalog</field>
+            <field name="model">service.catalog</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">bt_service_catalog.report_service_catalog</field>
+            <field name="report_file">bt_service_catalog.report_service_catalog</field>
+            <field name="print_report_name">'Service Catalog - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_service_catalog"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <!-- Service Category Report Action -->
+        <record id="action_report_service_category" model="ir.actions.report">
+            <field name="name">Service Category</field>
+            <field name="model">service.category</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">bt_service_catalog.report_service_category</field>
+            <field name="report_file">bt_service_catalog.report_service_category</field>
+            <field name="print_report_name">'Service Category - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_service_category"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

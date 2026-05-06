@@ -1,0 +1,159 @@
+<odoo>
+    <!--List-->
+    <record id="view_operation_rules_list" model="ir.ui.view">
+        <field name="name">operation.rules.list</field>
+        <field name="model">operation.rules</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="state"/>
+                <field name="module"/>
+            </list>
+        </field>
+    </record>
+
+    <!--Form-->
+    <record id="view_operation_rules_form" model="ir.ui.view">
+        <field name="name">operation.rules.form</field>
+        <field name="model">operation.rules</field>
+        <field name="arch" type="xml">
+            <form string="Rules">
+                <header>
+                    <button name="action_submit" type="object" class="oe_highlight"
+                            string="Submit Rule"
+                            invisible="state=='preparing' or state=='running' or state=='outdated' or state=='rejected' "/>
+                    <button name="action_approve" type="object" class="oe_highlight"
+                            string="Approve Rule"
+                            invisible="state=='draft' or state=='running' or state=='outdated' or state=='rejected'"
+                            groups="bt_operation_rules.group_operation_rules_manager,base.group_system"/>
+                    <button name="action_reject" type="object" class="oe_highlight"
+                            string="Reject Rule"
+                            invisible="state=='draft' or state=='running' or state=='outdated' or state=='rejected'"
+                            groups="bt_operation_rules.group_operation_rules_manager,base.group_system"/>
+                    <button name="action_terminate" type="object" class="oe_highlight"
+                            string="Stop Rule"
+                            invisible="state=='preparing' or state=='draft' or state=='outdated' or state=='rejected'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,preparing,running,outdated,rejected"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+
+                            <group>
+                                <field name="name" readonly="state!='draft'"/>
+                                <field name="module"/>
+                                <field name="minimum_price" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"
+                                       invisible="module!='sales' and module!='purchase'"/>
+                                <field name="maximum_price" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"
+                                       invisible="module!='sales' and module!='purchase'"/>
+                                <field name="maximum_discount" invisible="module!='sales'"/>
+                                <field name="max_transfer_quantity" invisible="module!='inventory'"/>
+                                <field name="max_unit_cost" invisible="module!='inventory'" widget="monetary"/>
+                                <field name="manufacturing_cost" invisible="module!='manufacturing'" widget="monetary"/>
+
+                            </group>
+
+                        </group>
+                        <group>
+
+                            <field name="product_ids" widget="many2many_tags"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <field name="running_date" readonly="1" invisible="state=='draft' or state=='preparing'"/>
+                            <field name="ending_date" readonly="1"
+                                   invisible="state=='draft' or state=='preparing' or state=='running'"/>
+                            <field name="reject_reason"
+                                   invisible="state=='draft' or state=='running' or state=='outdated'"
+                                   placeholder="enter reason for rejecting rule."/>
+                        </group>
+
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_operation_rules_search" model="ir.ui.view">
+        <field name="name">operation.rules.search</field>
+        <field name="model">operation.rules</field>
+        <field name="arch" type="xml">
+            <search string="Search Rules">
+
+                <!-- Quick Search Fields -->
+                <field name="name"/>
+                <field name="module"/>
+                <field name="state"/>
+
+                <!-- Filters -->
+                <separator/>
+
+                <filter name="filter_draft"
+                        string="Draft"
+                        domain="[('state','=','draft')]"/>
+
+                <filter name="filter_preparing"
+                        string="Preparing"
+                        domain="[('state','=','preparing')]"/>
+
+                <filter name="filter_running"
+                        string="Running"
+                        domain="[('state','=','running')]"/>
+
+                <filter name="filter_outdated"
+                        string="Outdated"
+                        domain="[('state','=','outdated')]"/>
+
+                <filter name="filter_rejected"
+                        string="Rejected"
+                        domain="[('state','=','rejected')]"/>
+
+                <separator/>
+
+                <filter name="filter_sales"
+                        string="Sales Rules"
+                        domain="[('module','=','sales')]"/>
+
+                <filter name="filter_purchase"
+                        string="Purchase Rules"
+                        domain="[('module','=','purchase')]"/>
+
+                <filter name="filter_inventory"
+                        string="Inventory Rules"
+                        domain="[('module','=','inventory')]"/>
+
+                <filter name="filter_manufacturing"
+                        string="Manufacturing Rules"
+                        domain="[('module','=','manufacturing')]"/>
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+                    <filter name="group_state"
+                            string="State"
+                            context="{'group_by':'state'}"/>
+
+                    <filter name="group_module"
+                            string="Module"
+                            context="{'group_by':'module'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!--Action-->
+    <record id="action_operation_rules" model="ir.actions.act_window">
+        <field name="name">Operation Rules</field>
+        <field name="res_model">operation.rules</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--Menu-->
+    <menuitem id="operation_rules_submenu" name="Rules"
+              parent="operation_rules" action="action_operation_rules"/>
+</odoo>

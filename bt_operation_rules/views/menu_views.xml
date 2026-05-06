@@ -1,0 +1,8 @@
+<odoo>
+    <!--    Menu-->
+    <menuitem id="operation_rules_root" name="Operation Rules"/>
+
+    <!--    Submenu-->
+    <menuitem id="operation_rules" name="Operation Rules"
+              parent="operation_rules_root"/>
+</odoo>

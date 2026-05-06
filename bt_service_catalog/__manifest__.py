@@ -1,0 +1,20 @@
+{
+    'name': 'BT Service Catalog',
+    'version': '18.0.0.1',
+    'category': 'Tools',
+    'summary': 'BT Service Catalog',
+    'description': """Service Catalog of a company""",
+    'depends': ['base', 'web'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/service_catalog_views.xml',
+        'views/service_category_views.xml',
+        'views/wizard_views.xml',
+        'report/ir_actions_report.xml',
+        'report/service_catalog_templates.xml',
+        'report/service_category_templates.xml',
+    ],
+    'license': 'LGPL-3',
+    'installable': True,
+    'application': True,
+}

@@ -1,0 +1,88 @@
+<odoo>
+
+    <!--    List-->
+    <record id="view_room_booking_list" model="ir.ui.view">
+        <field name="name">room.booking.list</field>
+        <field name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <list>
+
+                <field name="employee_id"/>
+                <field name="room_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!--    Form-->
+    <record id="view_room_booking_form" model="ir.ui.view">
+        <field name="name">room.booking.form</field>
+        <field name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <form string="Room Booking">
+                <header>
+                    <button name="action_confirm" class="oe_highlight"
+                            type="object" string="Confirm"
+                            invisible="status == 'done' or
+                            status == 'confirmed'"/>
+                    <button name="action_done" class="oe_highlight"
+                            type="object" string="Done"
+                            invisible="status == 'draft' or status == 'done'"/>
+                    <field name="status" widget="statusbar" status_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                           <field name="room_id"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+    <!--    Search-->
+    <record id="view_room_booking_search" model="ir.ui.view">
+        <field name="name">room.booking.search</field>
+        <field name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="room_id"/>
+                <filter name="draft" string="Draft" domain="[('status', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('status', '=', 'confirmed')]"/>
+                <filter name="done" string="Done" domain="[('status', '=', 'done')]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Room" name="group_by_room" context="{'group_by': 'room_id'}"/>
+                    <filter string="Employee" name="group_by_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'start_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+
+    <!--    Action-->
+    <record id="action_room_booking" model="ir.actions.act_window">
+        <field name="name">Room booking</field>
+        <field name="res_model">room.booking</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+
+
+    <!--    Menu-->
+    <menuitem id="room_booking_submenu" name="Room Booking" parent="room_management"
+              action="action_room_booking"/>
+
+
+</odoo>

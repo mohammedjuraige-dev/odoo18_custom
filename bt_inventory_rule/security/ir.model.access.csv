@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inventory_order_wizard_admin,inventory.order.wizard.admin,model_inventory_order_wizard,base.group_system,1,1,1,1
+access_inventory_order_wizard_manager,inventory.order.wizard.manager,model_inventory_order_wizard,bt_operation_rules.group_operation_rules_manager,1,1,1,1
+access_inventory_update_wizard_manager,inventory.update.wizard.manager,model_inventory_update_wizard,bt_operation_rules.group_operation_rules_manager,1,1,1,1
+access_inventory_update_wizard_admin,inventory.update.wizard.admin,model_inventory_update_wizard,base.group_system,1,1,1,1
